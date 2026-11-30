@@ -1,36 +1,20 @@
 # EngineWorkspace
 
-ゲームエンジン開発班の統合開発環境です。
+Aeris Engine の統合開発環境です。ATMERA を基本描画として内包し、ゲーム機能と描画機能の責務を分けます。
 
-## Submodule構成（予定）
+## Visual Studio 2022
 
-| Path | Repository |
-| --- | --- |
-| Runtime/GameEngine | GameEngine |
-| Editor | EngineEditor |
-| Hub | EngineHub |
-| Tools/DevelopmentTools | DevelopmentTools |
+`Aeris.sln` を開き、`Release|x64` または `Debug|x64` でビルドします。起動プロファイル `Aeris Editor` でエディターを起動します。ビルド時に EngineEditor が RenderingLibrary の ATMERA 基本 SDK v0.1.4 を検証して取り込みます。初回のビルドには GitHub CLI とネットワーク接続が必要です。以降は検証済みのローカルキャッシュを使います。`Tools/Test.ps1 -Configuration Release` でシーンと追加パッケージの検証を実行できます。
 
-RenderingLibraryはGameEngineの依存関係として取得します。
+Scene で `Add Cube` を押すと ATMERA D3D11/D3D12 のどちらでもキューブをプレビューできます。`Save Scene` は選択したプロジェクトの `Scenes/Main.scene.json` に保存します。Package Manager の追加機能はプロジェクトごとの `Packages/` に導入します。現在の実装と次の段階は [ロードマップ](Docs/ROADMAP.md) を参照してください。
 
-## 内部管理ディレクトリ（予定）
+## リポジトリ構成
 
-- Docs/：内部技術資料
-- Samples/：検証用プロジェクト
-- Tests/：統合テスト
-- Assets/：検証用素材
+| Path | Repository | 責務 |
+| --- | --- | --- |
+| Runtime/GameEngine | GameEngine | シーンとゲーム機能 |
+| Editor | EngineEditor | Unity を参考にした編集 UI と ATMERA プレビュー |
+| Hub | EngineHub | プロジェクト単位のパッケージ管理 |
+| Tools/DevelopmentTools | DevelopmentTools | 共通開発ツール |
 
-## 管理担当
-
-Engine-Team
-
-## 開発状況
-
-開発基盤構築中。Submoduleは未登録です。
-
-## 利用方法
-
-- 作業は `main` からブランチを作成し、Pull Requestで提案してください。
-- タスクはGitHub Issues / Projectsで管理します。
-- 変更の責務: EngineWorkspace。担当Team: `Engine-Team`。
-- 依存関係や開発状況は [DevelopmentDocs](https://github.com/FUREQ-DEVELOP/DevelopmentDocs) を参照してください。
+ATMERA の描画プラグインは RenderingWorkspace で開発し RenderingLibrary から配布します。Aeris は ATMERA に依存できますが、ATMERA は Aeris に依存しません。ビルド構成と製品境界は [最初の実装](Docs/AERIS_MVP.md) に記載しています。
