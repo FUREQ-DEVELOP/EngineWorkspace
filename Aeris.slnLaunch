@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Aeris Editor",
+    "Projects": [
+      {
+        "Path": "Editor\\src\\Aeris.Editor\\Aeris.Editor.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
